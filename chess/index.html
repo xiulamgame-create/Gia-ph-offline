@@ -32,6 +32,6 @@ $('#prev').onclick=()=>{step=Math.max(0,step-1);$('#moveText').textContent=data[
 $('#next').onclick=()=>{step=Math.min(data[current].moves.length-1,step+1);$('#moveText').textContent=data[current].moves[step];renderLesson()};
 $('#start').onclick=()=>{step=0;setBoard();renderLesson()};
 $('#learned').onclick=()=>{let id=data[current].id;done=done.includes(id)?done.filter(x=>x!==id):[...done,id];localStorage.setItem('xiangqiLearned',JSON.stringify(done));renderLesson()};
-$('#nextLesson').onclick=()=>select(current+1);$('#search').oninput=renderLesson;$('#flip').onclick=()=>{flip=!flip;renderBoard()};
+$('#nextLesson').onclick=()=>select(current+1);$('#search').oninput=renderLesson;// Board orientation control is not present in this version; avoid binding a missing element.
 select(0);
 </script></body></html>
