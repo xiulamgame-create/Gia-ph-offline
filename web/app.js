@@ -20,7 +20,7 @@ function parentIds(p) {
 }
 function partnerOf(p) {
   if (!p) return null;
-  const explicit = people.find(x => x.id === p.spouseId && x.id !== p.id);
+  const explicit = people.find(x => x.id === p.spouseId && x.id !== p.id && (!x.spouseId || x.spouseId === p.id));
   if (explicit) return explicit;
   if (!p.spouseId) {
     const reverse = people.find(x => x.id !== p.id && x.spouseId === p.id);
