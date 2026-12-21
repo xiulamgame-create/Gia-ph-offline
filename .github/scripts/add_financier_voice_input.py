@@ -116,8 +116,8 @@ if 'setupVoiceEntry()' not in src:
 
     private fun extractVoiceAmount(text: String): Long? {
         // Prefer spoken digits, including common Vietnamese amount units.
-        val digitPattern = Regex("(\\d[\\d.,]*)\\s*(ty|ti|trieu|tr|nghin|ngan|k|dong|d)?")
-        val match = digitPattern.find(text)
+        val withUnitPattern = Regex("(\\d[\\d.,]*)\\s*(ty|ti|trieu|tr|nghin|ngan|k|dong|d)\\b")
+        val match = withUnitPattern.find(text) ?: Regex("\\d[\\d.,]*").findAll(text).lastOrNull()
         if (match != null) {
             val raw = match.groupValues[1].replace(".", "").replace(",", "")
             val base = raw.toLongOrNull() ?: return null
