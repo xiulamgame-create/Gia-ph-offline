@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f5f6f8"><title>Thu Chi Gọn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#172033;font:16px system-ui,-apple-system,sans-serif}.wrap{max-width:560px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h1{font-size:25px;margin:0}.muted{color:#788294;font-size:13px}.gear{border:0;background:#e9edf3;border-radius:12px;padding:10px;font-size:19px}.balance{background:#172b4d;color:white;border-radius:20px;padding:20px;margin-bottom:18px}.balance small{opacity:.75}.total{font-size:29px;font-weight:750;margin:6px 0 15px}.stats{display:flex;gap:24px}.stats b{display:block;margin-top:4px}.panel{background:white;border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 3px 15px #1a2b4609}.mic{width:100%;border:0;border-radius:15px;padding:17px;background:#eaf2ff;color:#1555aa;font-weight:700;font-size:17px}.mic span{font-size:23px;margin-right:8px}.hint{text-align:center;color:#7c8798;font-size:12px;margin:10px 0 2px}.field{width:100%;border:1px solid #dce1e8;border-radius:12px;padding:13px;font-size:16px;margin:7px 0 12px;background:white}.types{display:flex;gap:9px;margin:8px 0 14px}.types button{flex:1;border:1px solid #dce1e8;border-radius:11px;padding:11px;background:white;font-weight:650}.types .on.in{background:#e8f7ef;color:#16834b;border-color:#a8dfbd}.types .on.out{background:#fff0ed;color:#c34432;border-color:#f2b9b0}.primary{width:100%;border:0;border-radius:12px;padding:14px;background:#1b5fc5;color:white;font-weight:700;font-size:16px}.section{font-weight:700;margin:20px 2px 10px}.item{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid #edf0f4}.item:last-child{border:0}.amt{font-weight:750;white-space:nowrap}.green{color:#16834b}.red{color:#c34432}.small{font-size:12px;color:#8490a1}.hidden{display:none}.settings{font-size:13px;color:#667085;line-height:1.5}.danger{background:#fff0ed;color:#a33;padding:10px;border-radius:10px;font-size:12px}
+</style></head><body><main class="wrap">
+<div class="top"><div><h1>Thu Chi Gọn</h1><div class="muted">Ghi nhanh, dễ kiểm soát tiền</div></div><button class="gear" onclick="toggleSettings()">⚙</button></div>
+<div class="balance"><small>SỐ DƯ HIỆN TẠI</small><div class="total" id="balance">0 ₫</div><div class="stats"><div><small>Tổng thu</small><b id="income">0 ₫</b></div><div><small>Tổng chi</small><b id="expense">0 ₫</b></div></div></div>
+<section class="panel"><button class="mic" onclick="startVoice()"><span>🎙</span> BẤM ĐỂ NÓI TIẾNG VIỆT</button><div class="hint">Ví dụ: “Chi mua gỗ hết 500 nghìn” hoặc “Bán đèn thu 2 triệu”</div></section>
+<section class="panel"><div style="font-weight:700">Xác nhận giao dịch</div><div class="types"><button id="outBtn" class="on out" onclick="setType('chi')">− Khoản chi</button><button id="inBtn" onclick="setType('thu')">＋ Khoản thu</button></div>
+<label class="muted">Số tiền (VNĐ)</label><input id="amount" class="field" inputmode="numeric" placeholder="Ví dụ: 500000">
+<label class="muted">Nội dung</label><input id="note" class="field" placeholder="Ví dụ: Mua gỗ, bán đèn...">
+<div style="display:flex;gap:8px"><button class="primary" style="flex:1" onclick="analyze()">✨ Phân tích</button><button class="primary" style="flex:1;background:#16834b" onclick="save()">Lưu giao dịch</button></div>
+<div id="analysis" class="small" style="margin-top:10px"></div></section>
+<section id="settings" class="panel hidden"><b>Cài đặt AI</b><p class="settings">Muốn AI hiểu câu nói linh hoạt, nhập Gemini API key của đại ca. Nếu bỏ trống, app dùng phân tích tiếng Việt cơ bản ngay trên máy. Lịch sử vẫn lưu trên điện thoại.</p><input id="apikey" class="field" placeholder="Gemini API key" type="password"><button class="primary" onclick="saveKey()">Lưu cài đặt AI</button><p class="danger">API key được lưu trong bộ nhớ riêng của ứng dụng trên máy. Không gửi key cho người khác.</p></section>
+<div class="section">Giao dịch gần đây</div><section class="panel" id="history"></section>
+</main>
+<script>
+let type='chi', rows=JSON.parse(localStorage.getItem('rows')||'[]');
+const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('vi-VN').format(n)+' ₫';
+function setType(t){type=t;$('outBtn').className=t==='chi'?'on out':'';$('inBtn').className=t==='thu'?'on in':''}
+function startVoice(){if(window.Android)Android.startVoice();else alert('Nhận diện giọng nói chỉ hoạt động trong ứng dụng Android.')}
+window.voiceReceived=function(text){$('note').value=text;analyze()};
+function localAnalyze(text){
+ let s=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ let income=/\b(thu|ban|nhan|doanh thu|hoan tien|khach tra)\b/.test(s);
+ let expense=/\b(chi|mua|tra|thanh toan|gui hang|phi|nap)\b/.test(s);
+ if(income&&!expense)type='thu'; else if(expense&&!income)type='chi';
+ let m=s.match(/(\d[\d.,]*)\s*(ty|ti|trieu|tr|nghin|ngan|k)?/);
+ if(m){let v=Number(m[1].replace(/[.,]/g,''));let u=m[2]||'';if(['ty','ti'].includes(u))v*=1e9;else if(['trieu','tr'].includes(u))v*=1e6;else if(['nghin','ngan','k'].includes(u))v*=1e3;if(v>0)$('amount').value=Math.round(v)}
+ setType(type);return type==='thu'?'Khoản thu':'Khoản chi';
+}
+async function analyze(){
+ const text=$('note').value.trim();if(!text){$('analysis').textContent='Hãy nói hoặc nhập nội dung trước.';return}
+ const key=window.Android?Android.getApiKey():'';
+ if(key){
+  $('analysis').textContent='AI đang phân tích...';
+  try{
+   const prompt='Phân tích câu giao dịch tiếng Việt sau. Trả về JSON đúng schema: {"type":"thu" hoặc "chi","amount": số nguyên VNĐ hoặc null,"description":"mô tả ngắn","category":"danh mục ngắn"}. Không tự bịa số tiền. Nếu không rõ thu hay chi, chọn "chi" chỉ khi có dấu hiệu chi, nếu không thì giữ theo nội dung và ghi rõ chưa chắc trong description. Câu: '+text;
+   const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.1}})});
+   if(!res.ok)throw Error('AI không phản hồi ('+res.status+')');
+   const j=await res.json(), raw=j.candidates[0].content.parts[0].text, data=JSON.parse(raw);
+   if(data.type==='thu'||data.type==='chi')setType(data.type);if(data.amount&&Number(data.amount)>0)$('amount').value=Math.round(Number(data.amount));if(data.description)$('note').value=data.description;
+   $('analysis').textContent='AI nhận diện: '+(data.type==='thu'?'Khoản thu':'Khoản chi')+' · '+(data.category||'Chưa rõ danh mục')+'. Đại ca kiểm tra rồi lưu.';
+  }catch(e){localAnalyze(text);$('analysis').textContent='AI chưa dùng được ('+e.message+'). Đã phân tích cơ bản trên máy; vui lòng kiểm tra.'}
+ }else{let result=localAnalyze(text);$('analysis').textContent='Phân tích cơ bản: '+result+'. Muốn AI ngôn ngữ tự nhiên, thêm Gemini API key trong ⚙.'}
+}
+function save(){let amount=Number(($('amount').value||'').replace(/[^0-9]/g,''));let note=$('note').value.trim();if(!amount||!note){alert('Cần nhập số tiền và nội dung.');return}rows.unshift({type,amount,note,date:new Date().toLocaleString('vi-VN')});localStorage.setItem('rows',JSON.stringify(rows));$('amount').value='';$('note').value='';$('analysis').textContent='Đã lưu trên điện thoại.';render()}
+function render(){let inc=rows.filter(x=>x.type==='thu').reduce((a,x)=>a+x.amount,0),out=rows.filter(x=>x.type==='chi').reduce((a,x)=>a+x.amount,0);$('income').textContent=money(inc);$('expense').textContent=money(out);$('balance').textContent=money(inc-out);$('history').innerHTML=rows.length?rows.slice(0,30).map(x=>'<div class="item"><div><b>'+escapeHtml(x.note)+'</b><div class="small">'+x.date+'</div></div><div class="amt '+(x.type==='thu'?'green':'red')+'">'+(x.type==='thu'?'+':'−')+money(x.amount)+'</div></div>').join(''):'<div class="muted">Chưa có giao dịch nào.</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleSettings(){$('settings').classList.toggle('hidden');if(window.Android)$('apikey').value=Android.getApiKey()}
+function saveKey(){if(window.Android){Android.saveApiKey($('apikey').value);alert('Đã lưu cài đặt AI.')} }
+render();
+</script></body></html>
