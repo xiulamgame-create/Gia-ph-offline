@@ -38,3 +38,17 @@ label[hidden]{display:none!important}
 .family-unit>.children>.family-unit:before{content:'';position:absolute;top:0;height:12px;border-left:2px solid #91b49a}
 .family-unit>.children>.family-unit>.couple{padding-top:12px}
 .family-unit>.children>.family-unit>.couple:after{bottom:0}
+
+/* Balanced, centered genealogy tree: keep each generation on one horizontal row */
+.tree-canvas{display:flex;justify-content:center;align-items:flex-start;gap:32px;width:max-content;min-width:100%;padding:22px 28px 36px}
+.family-unit{display:flex;flex-direction:column;align-items:center;position:relative;flex:0 0 auto}
+.couple{display:flex;align-items:center;justify-content:center;gap:6px;position:relative;padding-bottom:18px;white-space:nowrap}
+.couple:after{content:'';position:absolute;bottom:0;left:50%;height:18px;border-left:2px solid #91b49a}
+.couple-link{align-self:center;color:#a36a59;font-size:12px;flex:0 0 12px;text-align:center}
+.family-unit>.children{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;align-items:start;gap:14px;position:relative;margin:0;padding:18px 0 0}
+.family-unit>.children:before{content:'';position:absolute;top:0;left:50%;height:18px;border-left:2px solid #91b49a}
+.family-unit>.children:after{content:'';position:absolute;top:0;left:calc(var(--first-center, 50%) );right:calc(var(--last-center, 50%));border-top:2px solid #91b49a}
+.family-unit>.children>.family-unit{position:relative;padding-top:0}
+.family-unit>.children>.family-unit:before{content:'';position:absolute;top:0;left:50%;height:18px;border-left:2px solid #91b49a}
+.family-unit>.children>.family-unit>.couple{padding-top:18px}
+.family-unit>.children>.family-unit>.couple:after{display:none}
