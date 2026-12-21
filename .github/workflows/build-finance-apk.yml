@@ -13,12 +13,8 @@ jobs:
     steps:
       - name: Checkout build workspace
         uses: actions/checkout@v4
-      - name: Checkout Financier source
-        uses: actions/checkout@v4
-        with:
-          repository: dawn2819/Financier
-          ref: main
-          path: financier
+      - name: Clone Financier source
+        run: git clone --depth 1 https://github.com/dawn2819/Financier.git financier
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -26,8 +22,8 @@ jobs:
           java-version: "17"
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
       - name: Configure local build properties
         working-directory: financier
         env:
