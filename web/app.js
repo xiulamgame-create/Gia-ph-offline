@@ -22,10 +22,16 @@ function partnerOf(p) {
   if (!p) return null;
   const explicit = people.find(x => x.id === p.spouseId && x.id !== p.id);
   if (explicit) return explicit;
-  const reverse = people.find(x => x.id !== p.id && x.spouseId === p.id);
-  if (reverse) return reverse;
-  return people.find(x => x.id !== p.id && parentIds(x).includes(p.id) &&
-    people.some(k => parentIds(k).includes(x.id) && parentIds(k).includes(p.id))) || null;
+  if (!p.spouseId) {
+    const reverse = people.find(x => x.id !== p.id && x.spouseId === p.id);
+    if (reverse) return reverse;
+  }
+  const child = people.find(k => parentIds(k).includes(p.id) && parentIds(k).length > 1);
+  if (child) {
+    const otherParentId = parentIds(child).find(id => id !== p.id);
+    return people.find(x => x.id === otherParentId) || null;
+  }
+  return null;
 }
 function childrenOf(ids) {
   return people.filter(x => parentIds(x).some(id => ids.includes(id)));
@@ -415,7 +421,7 @@ function show() {
 }
 function login() {
   app.innerHTML = '<div class="login"><section class="panel"><div class="seal">族</div><h1>Gia Phả Gia Đình</h1><p class="muted">Không gian riêng tư dành cho người thân được chủ gia đình cấp quyền.</p><form id="login-form">' +
-    field('Email đăng nhập', 'email', '', 'email') + field('Mật khẩu', 'password', '', 'password') + '<button class="gold block-btn">Đăng nhập</button></form></section></div>';
+    field('Email đăng nhập', 'email', '', 'email') + field('Mật khẩu', 'password', '', 'password') + '<button type="submit" class="gold block-btn">Đăng nhập</button></form></section></div>';
   $('#login-form').onsubmit = async e => {
     e.preventDefault(); const button = $('button[type="submit"]', e.target); button.disabled = true; button.textContent = 'Đang đăng nhập…';
     const fd = new FormData(e.target);
