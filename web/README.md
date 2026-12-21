@@ -1,23 +1,27 @@
-# Gia Phả Gia Đình – Web riêng tư
+# Gia Phả Gia Đình – website gia phả riêng tư
 
-## Những gì đã có trong bản web
-- Giao diện mobile-first, có đăng nhập Supabase Auth.
-- Cây gia phả hiển thị từ dữ liệu trên cloud; hồ sơ thành viên gồm tên, danh xưng, giới tính, năm sinh/mất, quê quán, ghi chú, ảnh, cha mẹ và vợ/chồng.
-- Chủ sở hữu thêm/sửa/xóa trực tiếp; người thân chỉ gửi đề xuất thêm/sửa/xóa.
-- Chủ sở hữu duyệt hoặc từ chối; dữ liệu chính thức chỉ thay đổi sau khi duyệt.
-- Có trạng thái đề xuất; người thân có thể đề xuất xóa, chủ sở hữu mới quyết định. Có thể cài như PWA.
+## Chức năng trong website
+- Đăng nhập bằng Supabase Auth; chỉ tài khoản đã được cấp quyền mới xem được dữ liệu.
+- Sơ đồ cây theo cụm cha mẹ và con; thẻ có ảnh, danh xưng, năm sinh, tình trạng sống/mất.
+- Hồ sơ thành viên: tên, danh xưng, giới tính, năm sinh/mất, quê quán, ghi chú, ảnh, cha/mẹ thứ nhất, cha/mẹ thứ hai và vợ/chồng.
+- Chủ sở hữu thêm/sửa/xóa trực tiếp; thành viên cộng tác chỉ gửi đề xuất; chủ sở hữu duyệt hoặc từ chối.
+- Cảnh báo khi một hồ sơ đã thay đổi sau thời điểm gửi đề xuất.
+- Quản lý quyền contributor (gửi đề xuất) và viewer (chỉ xem) cho tài khoản đã tồn tại.
+- Nhật ký hoạt động; tải bản sao lưu JSON; khôi phục nhập gộp theo mã hồ sơ; in cây gia phả.
+- Giao diện responsive cho điện thoại và máy tính.
 
-## Cần cấu hình một lần để đưa lên mạng
-1. Tạo project Supabase riêng, đặt mật khẩu database mạnh.
-2. Mở SQL Editor, chạy toàn bộ `schema.sql`.
-3. Trong Authentication → Providers, bật Email. Tắt sign-ups công khai; chỉ owner mời người thân từ Authentication → Users → Invite user.
-4. Tạo tài khoản owner trong Authentication → Users. Trong SQL Editor, tạo gia đình bằng lệnh: `insert into public.family_settings(family_name, owner_id) values ('Gia Phả Gia Đình', 'UUID_TAI_KHOAN_OWNER');` (thay UUID bằng User UID của tài khoản owner).
-5. Điền Project URL và anon/public key vào `config.js`. Tuyệt đối không dùng service_role key trong web.
-6. Deploy thư mục `web/` lên HTTPS static hosting (GitHub Pages, Cloudflare Pages hoặc Vercel).
+## Cấu hình bảo mật
+- config.js chỉ chứa URL Supabase, publishable/anon key và Family ID. Không bao giờ đưa service_role key vào trình duyệt.
+- Tắt đăng ký tài khoản công khai. Chủ sở hữu mời tài khoản người thân trong Supabase Authentication → Users, sau đó cấp quyền trong tab Phân quyền của website bằng User ID.
+- Với database đã tạo từ trước, chạy một lần nội dung migrations/2026-12-21-contributor-only-proposals.sql trong Supabase SQL Editor. Migration này chặn tài khoản viewer gửi đề xuất trực tiếp qua API, không chỉ bằng nút trên giao diện.
+- Schema mới đầy đủ có trong schema.sql.
 
-## Lưu ý quan trọng
-- Repository hiện tại là public; thư mục web chỉ chứa mã nguồn và khóa anon/public, không được chứa dữ liệu gia đình, mật khẩu hoặc service_role key.
-- Bản web chưa thể đăng nhập/đồng bộ cho tới khi có project Supabase và cấu hình hai giá trị trong `config.js`.
-- Sau khi mời từng người thân trong Authentication → Users → Invite user, lấy User UID và thêm quyền bằng SQL: `insert into public.family_access(family_id,user_id,role) values ('UUID_GIA_DINH','UUID_NGUOI_THAN','contributor');`. Không bật đăng ký công khai.
-- Bản đầu này chưa tự sao lưu định kỳ, chưa nhập dữ liệu JSON từ APK, và chưa triển khai thành website trực tuyến. Cần cấu hình Supabase và hosting trước khi sử dụng thật.
-- Cây web hiện là bản khởi đầu; cần kiểm thử với một vài tài khoản thử nghiệm và dữ liệu giả trước khi nhập gia phả thật.
+## Sao lưu và khôi phục
+- Sao lưu tải về tệp JSON gồm hồ sơ thành viên, ảnh và đề xuất.
+- Khôi phục dùng chế độ nhập gộp: cùng mã hồ sơ thì cập nhật; mã mới thì thêm. Không tự xóa hồ sơ đang có trên hệ thống.
+- Nên giữ ít nhất hai bản sao lưu ở nơi riêng biệt.
+
+## Giới hạn cần biết
+- Website không tự gửi email mời tài khoản mới. Việc mời user phải thực hiện trong Supabase Authentication; sau đó dùng User ID để cấp quyền trong website. Ứng dụng không dùng khóa quản trị bí mật ở phía trình duyệt.
+- Nhật ký là nhật ký thao tác của ứng dụng, không phải hệ thống kiểm toán bất biến cấp cơ sở dữ liệu.
+- Khôi phục sao lưu là nhập gộp, không phải ghi đè/xóa toàn bộ dữ liệu.
