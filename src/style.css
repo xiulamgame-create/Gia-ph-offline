@@ -26,3 +26,15 @@ label[hidden]{display:none!important}
 .tree-stage{position:relative;min-width:100%;min-height:100%}
 .tree-canvas{position:absolute;top:0;left:0;width:max-content;min-width:100%;display:flex;justify-content:center;align-items:flex-start;transform-origin:top left;padding:18px 14px 28px}
 .tree-canvas>.person{margin:0 10px}
+
+/* Family-unit layout: children descend from the center of the parent couple */
+.tree-canvas{gap:22px}
+.family-unit{display:flex;flex-direction:column;align-items:center;position:relative;flex:0 0 auto}
+.couple{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;padding-bottom:10px}
+.couple:after{content:'';position:absolute;bottom:0;left:50%;height:10px;border-left:2px solid #91b49a}
+.couple-link{align-self:center;color:#a36a59;font-size:12px;flex:0 0 12px;text-align:center}
+.family-unit>.children{margin-top:0;padding-top:12px}
+.family-unit>.children:before{top:0;height:12px}
+.family-unit>.children>.family-unit:before{content:'';position:absolute;top:0;height:12px;border-left:2px solid #91b49a}
+.family-unit>.children>.family-unit>.couple{padding-top:12px}
+.family-unit>.children>.family-unit>.couple:after{bottom:0}
