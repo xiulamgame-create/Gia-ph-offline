@@ -158,3 +158,5 @@ button,.filebtn{border-radius:11px;background:linear-gradient(135deg,#245d45,#17
 footer{font-size:11px;letter-spacing:.3px;color:#8c948a}
 @media(min-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:26px}.genealogy-panel{padding:26px}.tree-viewport{height:700px}}
 @media(max-width:520px){header{min-height:128px;padding:22px 18px}.brand-mark{width:50px;height:50px;font-size:29px;border-radius:15px}.brand-copy>span{font-size:8px;letter-spacing:1.5px}.brand-copy h1{font-size:24px}.brand-copy p{font-size:11px}.offline-pill{font-size:8px;padding:6px 7px}main{padding:16px 12px 30px}.panel{padding:17px 14px;border-radius:17px}.panel-heading h2{font-size:22px}.tree-viewport{min-height:340px;height:64vh}.personrow{min-width:135px;max-width:160px}.generation-members{flex-wrap:nowrap}.main-nav{justify-content:flex-start}.stats>div{min-height:88px;padding:15px}.stats b{font-size:29px}}
+
+.member-delete{display:block;width:100%;margin-top:10px;padding:11px 14px;background:#f8e9e5!important;color:#995447!important;box-shadow:none!important;border:1px solid #edc9c0!important}.detail-card .member-delete{margin-top:12px}
