@@ -330,7 +330,7 @@ function renderAccess(host) {
   host.innerHTML = '<section class="panel"><span class="eyebrow">QUYỀN TRUY CẬP</span><h2>Quản lý người trong gia đình</h2>' +
     '<p class="muted">Chỉ tài khoản chủ sở hữu mới được cấp hoặc thu hồi quyền. Người thân phải có tài khoản đăng nhập trước khi thêm vào danh sách này.</p>' +
     '<form id="access-form" class="access-form"><label class="field">Mã tài khoản người thân (User ID)<input name="user_id" required placeholder="Dán mã UUID tài khoản"></label>' +
-    '<label class="field">Quyền truy cập<select name="role"><option value="contributor">Được gửi đề xuất</option><option value="viewer">Chỉ xem</option></select></label><button class="gold">Cấp quyền</button></form>' +
+    '<label class="field">Quyền truy cập<select name="role"><option value="contributor">Người thân – được gửi đề xuất</option></select></label><button class="gold">Cấp quyền</button></form>' +
     '<div class="notice">Bước 1: <a class="text-link" href="https://supabase.com/dashboard/project/gxjtftjjrktjjwtiycvp/auth/users" target="_blank" rel="noopener">Mở trang mời tài khoản người thân</a> trong Supabase. Bước 2: sau khi tạo tài khoản, dán User ID vào ô trên để cấp quyền. Ứng dụng không lưu khóa quản trị bí mật trong trình duyệt.</div>' +
     '<h3>Danh sách đã cấp quyền</h3>' +
     (accessList.length ? '<div class="access-list">' + accessList.map(a => '<div class="access-row"><div><b>' + esc(a.user_id) + '</b><small>' + (a.role === 'viewer' ? 'Chỉ xem' : 'Được gửi đề xuất') + '</small></div><button class="danger" data-revoke="' + esc(a.user_id) + '">Thu hồi</button></div>').join('') + '</div>' : '<div class="empty">Chưa cấp quyền cho người thân nào.</div>') +
