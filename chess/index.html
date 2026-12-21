@@ -114,7 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 0}
         <div id="board" class="board" role="grid" aria-label="Bàn cờ tướng 9 cột 10 hàng"></div>
       </div>
       <div class="board-tools">
-        <button class="btn secondary" id="undo">↶ Đi trước</button>
+        <button class="btn secondary" id="undo">↶ Hoàn tác</button>
         <button class="btn secondary" id="nextStep">Nước tiếp →</button>
         <button class="btn secondary" id="prevStep">← Nước trước</button>
         <button class="btn secondary" id="flip">Đổi hướng bàn</button>
@@ -199,7 +199,7 @@ logic:['Pháo trung lộ ghim Sĩ qua Tượng, khiến Sĩ không thể rời v
 fen:'2b1k4/1P2a4/4b4/9/4C4/9/C8/9/9/4K4 r - - 0 1',
 moves:[{uci:'a3a9',label:'Pháo từ a3 lên a9, dùng Tượng c9 làm ngòi để chiếu bí.'}],
 ending:'Pháo a9 chiếu qua Tượng c9; Pháo e5 ghim Sĩ e8 qua Tượng e7. Hai hướng hỗ trợ lẫn nhau.'},
-{id:'bitcung',title:'Bịt Cung',chinese:'闷宫',group:'Pháo',
+{id:'bitcung',title:'Mên Cung (Bịt Cung)',chinese:'闷宫',group:'Pháo',
 summary:'Hai Sĩ tự hạn chế đường đi của nhau. Một Pháo có thể tận dụng Sĩ làm ngòi để chiếu bí.',
 logic:['Tướng ở vị trí ban đầu; một Sĩ đứng cạnh Tướng trên hàng đáy.','Sĩ còn lại đứng ở điểm ngay trước Tướng, khiến cung bị bó hẹp.','Pháo chiếu qua Sĩ cạnh Tướng; Sĩ đó không thể rời vị trí vì ô duy nhất bị quân mình chiếm.'],
 fen:'4ka3/4a4/9/9/9/6C2/9/9/9/4K4 r - - 0 1',
