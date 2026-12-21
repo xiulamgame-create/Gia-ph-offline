@@ -88,3 +88,21 @@ label[hidden]{display:none!important}
 .detail-card dl{display:grid;grid-template-columns:105px 1fr;gap:10px 12px;margin:0}
 .detail-card dt{font-weight:700;color:#65736a}
 .detail-card dd{margin:0;overflow-wrap:anywhere}
+
+/* Stable navigation: one-finger drag is handled by Pointer Events only */
+.tree-viewport{touch-action:none!important;overflow:auto;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none}
+.tree-viewport:active{cursor:grabbing}
+.tree-stage{position:relative;min-width:100%;min-height:100%}
+.tree-canvas{position:absolute;top:0;left:0;width:max-content;min-width:0;transform-origin:top left;will-change:transform;display:flex;justify-content:center;align-items:flex-start;padding:26px 34px 42px;gap:28px}
+.tree-search{margin:8px 0 12px}
+.tree-search select{margin-top:5px}
+.person-open{display:block;width:100%;border:0;background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer}
+.person-open:focus-visible{outline:2px solid #39765a;outline-offset:3px;border-radius:8px}
+.personrow{min-width:116px;max-width:150px}
+.person-tools{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.search-hit{outline:3px solid #d59a35;box-shadow:0 0 0 5px #d59a3526}
+.detail-card form label{margin:10px 0}
+.detail-card .primary{margin-top:14px}
+.detail-card dl{grid-template-columns:100px minmax(0,1fr)}
+.bgtools .filebtn,.bgtools button{font-size:12px}
+@media(max-width:390px){.detail-card{padding:15px}.detail-card dl{grid-template-columns:86px minmax(0,1fr)}}
