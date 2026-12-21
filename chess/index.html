@@ -1,37 +1,432 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263b30"><title>Thư viện Sát Pháp Cờ Tướng</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#243d31">
+<meta name="description" content="Học các thế sát pháp cờ Tướng với bàn cờ đúng luật, nước đi hợp lệ và kiểm tra chiếu bí.">
+<title>Học Sát Pháp Cờ Tướng</title>
 <style>
-:root{--bg:#f1e8d7;--paper:#fffaf0;--ink:#30271e;--muted:#796c5b;--green:#294333;--gold:#b68b45;--red:#a52d24;--line:#ddcfb5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:var(--green);color:#fff8e9;padding:22px 16px;border-bottom:4px solid var(--gold)}.wrap{max-width:1100px;margin:auto}h1{font: bold clamp(25px,5vw,38px) Georgia,serif;margin:0}header p{margin:6px 0 0;color:#e5d9c2}.tag{font-size:11px;letter-spacing:1.4px;color:#e5c68a;font-weight:700}main{max-width:1100px;margin:auto;padding:16px 12px 40px}.grid{display:grid;grid-template-columns:minmax(290px,1fr) minmax(280px,.95fr);gap:15px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 5px 18px #49351b0c}.panel h2{font: bold 21px Georgia,serif;margin:0 0 10px}.boardbox{max-width:520px;margin:auto;background:#e6c58b;padding:10px;border:2px solid #89643b;border-radius:7px}.board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:9/10;background-color:#e9ce9a;background-image:linear-gradient(#86623a 1px,transparent 1px),linear-gradient(90deg,#86623a 1px,transparent 1px);background-size:12.5% 11.111%;border:1px solid #76522e}.sq{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.piece{width:84%;height:84%;max-width:46px;max-height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff0ce;border:2px solid #77532f;box-shadow:0 2px 3px #5a3b1d66;font:700 clamp(13px,3vw,22px) Georgia,serif;cursor:pointer;user-select:none}.piece.r{color:#a52620}.piece.b{color:#28231e}.piece.sel{outline:3px solid #26784b;outline-offset:1px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.btn{border:0;border-radius:9px;background:var(--green);color:white;padding:9px 13px;font-weight:650;cursor:pointer}.btn.light{background:#eee3cf;color:var(--ink);border:1px solid var(--line)}.muted{color:var(--muted);font-size:13px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:22px;background:#f2e8d5;padding:7px 11px;color:var(--ink);cursor:pointer}.tab.active{background:var(--green);color:white}.list{display:grid;gap:8px}.item{display:block;text-align:left;width:100%;border:1px solid var(--line);border-radius:10px;background:#fffdf8;padding:10px 12px;cursor:pointer;color:var(--ink)}.item b{display:block}.item small{color:var(--muted)}.item.active{border:2px solid var(--gold);background:#fff6e5}.lesson h3{font: bold 18px Georgia,serif;margin:8px 0}.lesson p{margin:8px 0}.step{background:#f1e8d8;border-left:4px solid var(--gold);border-radius:7px;padding:10px 12px;margin:10px 0}.step strong{color:#6b4a20}.progress{height:8px;background:#e6ddce;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:#4b7656;width:0}.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:0 0 10px;background:white}.foot{text-align:center;color:var(--muted);font-size:12px;margin:16px 0}.notice{background:#f6efdf;border-radius:9px;padding:10px;font-size:13px;color:#67563e}@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:12px 9px 30px}.panel{padding:12px}.boardbox{padding:7px}}
-</style></head><body>
-<header><div class="wrap"><div class="tag">CỜ TƯỚNG · THƯ VIỆN CHIẾN THUẬT</div><h1>Học Sát Pháp Cờ Tướng</h1><p>Nhận biết thế sát · Hiểu cách phối hợp quân · Tự tìm nước kết thúc</p></div></header>
-<main><div class="grid">
-<section class="panel"><h2 id="boardTitle">Bàn cờ minh họa</h2><div class="boardbox"><div class="board" id="board"></div></div><div class="controls"><button class="btn" id="prev">← Nước trước</button><button class="btn" id="next">Nước tiếp →</button><button class="btn light" id="start">Về thế ban đầu</button></div><p class="muted" id="moveText">Chọn một sát pháp trong danh sách để xem thế cờ minh họa.</p><div class="notice">Bàn cờ dùng để xem bố trí và diễn biến minh họa. Phiên bản này chưa phải phần mềm trọng tài: chưa xác thực toàn bộ luật đi quân hoặc tự phân tích chiếu bí.</div></section>
-<section class="panel"><h2 id="lessonTitle">Các sát pháp kinh điển</h2><div class="tabs" id="tabs"></div><div id="lesson" class="lesson"><p>Chọn một thế sát pháp bên dưới để học.</p></div><div class="controls"><button class="btn" id="learned">✓ Đã học bài này</button><button class="btn light" id="nextLesson">Bài kế tiếp →</button></div><p class="muted" id="progressText"></p><div class="progress"><span id="progress"></span></div></section>
-</div>
-<section class="panel" style="margin-top:15px"><h2>Danh mục sát pháp</h2><input id="search" class="search" placeholder="Tìm tên sát pháp..."><div class="list" id="list"></div></section>
-<p class="foot">Tiến độ học được lưu trên thiết bị đang sử dụng. Nội dung sẽ được bổ sung theo từng thế cờ và lời giải kiểm chứng.</p></main>
+:root{--bg:#f2ecdf;--paper:#fffdf8;--ink:#29271f;--muted:#726b5e;--green:#294636;--green2:#416b50;--gold:#bd914a;--red:#a92f29;--line:#ded4c2;--board:#e9c98e;--boardline:#825d34;--shadow:0 8px 24px #3428150d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--green);color:#fffaf0;padding:20px 16px 22px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1180px;margin:auto}
+.topline{display:flex;align-items:center;gap:10px;color:#ead7b2;font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.logo{width:33px;height:33px;display:grid;place-items:center;border:1px solid #d5b879;border-radius:50%;font:700 18px Georgia,serif}
+h1{font:700 clamp(26px,4.5vw,40px)/1.12 Georgia,serif;margin:12px 0 7px}
+header p{color:#e6dfd1;margin:0;max-width:720px}
+main{max-width:1180px;margin:auto;padding:18px 14px 42px}
+.statusline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.statuspill{display:inline-flex;align-items:center;gap:6px;background:#e6dfd0;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:#4f493e;font-size:12px;font-weight:700}
+.statuspill.ok{background:#e5efe6;border-color:#c5d9c7;color:#275c37}
+.statuspill.warn{background:#fff1dc;border-color:#ead2a9;color:#805018}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:16px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.panel h2{font:700 21px Georgia,serif;margin:0 0 12px}
+.panel h3{font:700 17px Georgia,serif;margin:14px 0 7px}
+.board-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:11px}
+.board-head h2{margin:0}
+.turn{font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:#f0e8d8;border:1px solid var(--line);white-space:nowrap}
+.board-shell{position:relative;width:min(100%,590px);aspect-ratio:9/10;margin:0 auto;background:var(--board);border:7px solid #9b7345;border-radius:7px;box-shadow:inset 0 0 0 1px #f8dfad}
+.board-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));}
+.square{border:0;background:transparent;min-width:0;min-height:0;padding:0;display:grid;place-items:center;position:relative;cursor:pointer;touch-action:manipulation}
+.square:focus-visible{outline:3px solid #245f3b;outline-offset:-5px;z-index:3}
+.piece{width:82%;height:82%;max-width:50px;max-height:50px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff7dc,#ead2a0 72%,#d9b979);border:2px solid #76522f;box-shadow:0 2px 4px #54391c70;font:700 clamp(15px,3.4vw,24px)/1 Georgia,"Noto Serif CJK SC",serif;position:relative;z-index:2;user-select:none}
+.piece.red{color:#a5221d;border-color:#98452b}
+.piece.black{color:#28231d}
+.square.selected .piece{outline:3px solid #287747;outline-offset:2px}
+.square.legal:after{content:"";position:absolute;width:19%;height:19%;border-radius:50%;background:#2b8a55a8;z-index:1}
+.square.capture:after{content:"";position:absolute;inset:7%;border:3px solid #a52b25;border-radius:50%;z-index:1}
+.square.checked .piece{background:#ffd5c9;border-color:#b1261e;box-shadow:0 0 0 4px #b1261e50}
+.river{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;background:#e9c98e;color:#76532f;padding:0 8px;font:italic 600 clamp(9px,1.8vw,14px) Georgia,serif;white-space:nowrap;letter-spacing:2px}
+.board-tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 10px}
+.btn{border:0;border-radius:9px;background:var(--green);color:white;padding:9px 13px;font:650 13px system-ui;cursor:pointer}
+.btn:hover{background:var(--green2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.secondary{background:#eee7d8;color:#3e392f;border:1px solid var(--line)}
+.btn.secondary:hover{background:#e6dcc8}
+.btn.gold{background:#a77b37}
+.note{font-size:13px;color:var(--muted);margin:8px 0}
+.feedback{background:#f4eedf;border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;min-height:43px}
+.feedback.good{border-color:#438052;background:#edf4ed;color:#245537}
+.feedback.bad{border-color:#b33c31;background:#fbefec;color:#852b25}
+.move-list{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.move-list ol{padding-left:23px;margin:6px 0 0;max-height:140px;overflow:auto}
+.move-list li{padding:2px 0;color:#5e574b;font-size:13px}
+.lesson-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.lesson-top h2{margin-bottom:4px}
+.lesson-meta{color:var(--muted);font-size:12px;margin:0 0 10px}
+.lesson-desc{font-size:14px;margin:8px 0}
+.lesson-box{background:#f4eedf;border:1px solid #e5dac5;border-radius:11px;padding:11px 12px;margin:11px 0}
+.lesson-box strong{color:#61451f}
+.lesson-steps{padding-left:21px;margin:7px 0}
+.lesson-steps li{margin:6px 0}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.list-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:17px}
+.list-head h2{margin:0}
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;margin:10px 0}
+.lesson-list{display:grid;gap:7px;max-height:370px;overflow:auto;padding-right:2px}
+.lesson-card{width:100%;text-align:left;border:1px solid var(--line);background:#fffefa;border-radius:10px;padding:9px 11px;color:var(--ink);cursor:pointer}
+.lesson-card:hover{border-color:#c29a56;background:#fff8e9}
+.lesson-card.active{border:2px solid var(--gold);background:#fff5e2;padding:8px 10px}
+.lesson-card:disabled{opacity:.45;cursor:not-allowed}
+.lesson-card b{display:block;font-size:14px}
+.lesson-card small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:10px}
+.progress{height:7px;background:#e9e1d3;border-radius:10px;overflow:hidden;margin-top:5px}
+.progress span{display:block;height:100%;width:0;background:#4d7956}
+.ref{font-size:12px;color:var(--muted);margin-top:13px}
+a{color:#315d40}
+.empty{color:var(--muted);font-size:13px;padding:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.board-shell{width:min(100%,520px)}.lesson-list{max-height:300px}}
+@media(max-width:520px){main{padding:12px 9px 30px}.panel{padding:12px;border-radius:13px}.board-shell{border-width:5px}.piece{width:84%;height:84%;border-width:1.5px}.btn{padding:9px 11px}.board-tools{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="topline"><span class="logo">象</span> Cờ tướng · Học chiến thuật</div>
+  <h1>Học Sát Pháp Cờ Tướng</h1>
+  <p>Nhận diện thế sát, xem từng nước đi và luyện trên bàn cờ có kiểm tra luật.</p>
+</div></header>
+<main>
+  <div class="statusline">
+    <span id="engineStatus" class="statuspill">Đang kiểm tra bộ luật…</span>
+    <span id="puzzleStatus" class="statuspill">Đang kiểm tra các thế sát…</span>
+    <span class="statuspill">Không cần tạo tài khoản</span>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <div class="board-head"><h2 id="boardTitle">Bàn cờ luyện tập</h2><span class="turn" id="turn">Lượt Đỏ</span></div>
+      <div class="board-shell">
+        <svg class="board-lines" viewBox="0 0 900 1000" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#805b33" stroke-width="3" fill="none">
+            <path d="M50 50H850 M50 950H850 M50 50V950 M850 50V950"/>
+            <path d="M150 50V450 M250 50V450 M350 50V450 M450 50V450 M550 50V450 M650 50V450 M750 50V450"/>
+            <path d="M150 550V950 M250 550V950 M350 550V950 M450 550V950 M550 550V950 M650 550V950 M750 550V950"/>
+            <path d="M50 150H850 M50 250H850 M50 350H850 M50 450H850 M50 550H850 M50 650H850 M50 750H850 M50 850H850"/>
+            <path d="M350 50L550 250 M550 50L350 250 M350 750L550 950 M550 750L350 950"/>
+          </g>
+        </svg>
+        <div class="river">楚 河　漢 界</div>
+        <div id="board" class="board" role="grid" aria-label="Bàn cờ tướng 9 cột 10 hàng"></div>
+      </div>
+      <div class="board-tools">
+        <button class="btn secondary" id="undo">↶ Đi trước</button>
+        <button class="btn secondary" id="nextStep">Nước tiếp →</button>
+        <button class="btn secondary" id="prevStep">← Nước trước</button>
+        <button class="btn secondary" id="flip">Đổi hướng bàn</button>
+        <button class="btn" id="practice">Luyện cờ tự do</button>
+      </div>
+      <div id="feedback" class="feedback">Chọn một bài sát pháp bên phải, hoặc bấm “Luyện cờ tự do” để đi quân theo luật.</div>
+      <div class="move-list"><strong>Nước đã đi</strong><ol id="moveList"><li>Chưa có nước đi.</li></ol></div>
+      <p class="note">Trong chế độ luyện tự do, chạm quân bên lượt đi rồi chạm ô đích. Chỉ nước hợp lệ mới được thực hiện; không thể đi xuyên quân hoặc tự để Tướng bị chiếu.</p>
+    </section>
+    <section class="panel">
+      <div class="lesson-top"><div><h2 id="lessonTitle">Thư viện sát pháp</h2><p id="lessonMeta" class="lesson-meta">8 bài mẫu có kiểm tra tự động</p></div></div>
+      <div id="lessonContent"><p>Chọn một thế sát để xem cách phối hợp và diễn biến.</p></div>
+      <div class="lesson-actions">
+        <button class="btn gold" id="learned">✓ Đánh dấu đã học</button>
+        <button class="btn secondary" id="nextLesson">Bài kế tiếp →</button>
+      </div>
+      <div class="progress-row"><span id="progressText">Đã học 0/8 bài</span><span id="progressPct">0%</span></div>
+      <div class="progress"><span id="progress"></span></div>
+      <div class="list-head"><h2>Danh mục bài học</h2></div>
+      <input id="search" class="search" type="search" placeholder="Tìm tên sát pháp…" autocomplete="off">
+      <div id="lessonList" class="lesson-list"></div>
+      <p class="ref">Nguồn mô tả thế sát: <a href="https://www.xqarena.com/guides/checkmate-patterns" target="_blank" rel="noopener">Xiangqi Arena – Twelve named checkmate patterns</a> (cập nhật 19/10/2026). Bộ kiểm tra nước đi: <a href="https://github.com/lengyanyu258/xiangqi.js" target="_blank" rel="noopener">xiangqi.js</a> (BSD-2-Clause).</p>
+    </section>
+  </div>
+  <footer>Tiến độ học chỉ lưu trên thiết bị hiện tại. Đây là thư viện học và bàn cờ luyện luật, không phải phần mềm phân tích nước đi bằng AI.</footer>
+</main>
+<script src="./xiangqi.js"></script>
 <script>
-const data=[
-{id:'tm',name:'Thiết Môn Thuyên (铁门栓)',cat:'Xe – Pháo',desc:'Thế sát khóa chặt đường ra của Tướng, thường dựa vào Xe chiếm lộ và Pháo tạo sức ép trực diện. Hình ảnh “then cửa sắt” nói đến việc đường thoát bị khóa kín.',how:['Trước hết phải khống chế lộ hoặc hàng mà Tướng đối phương cần dùng để thoát.', 'Đặt Xe ở vị trí tạo đường chiếu hoặc khóa đường ngang/dọc; Pháo phối hợp tạo đòn đánh có ngòi.', 'Quân bảo vệ và quân khống chế ô thoát phải được tính đủ. Nếu chỉ có nước chiếu mà Tướng vẫn còn ô chạy thì chưa thành sát.'],remember:'Cốt lõi: khóa đường thoát trước, tổ chức đòn chiếu sau. Đừng gọi mọi thế Xe + Pháo là Thiết Môn Thuyên.',pieces:[['帥','r',4,9],['俥','r',4,5],['炮','r',1,7],['兵','r',3,6],['將','b',4,0],['車','b',4,2],['士','b',3,0],['士','b',5,0],['卒','b',4,3]],moves:['Thế minh họa: Xe đỏ chiếm lộ giữa để gây sức ép lên cung Tướng.','Pháo đỏ và Tốt đỏ hỗ trợ khống chế các ô thoát; cần tính chính xác quân chắn/ngòi trong thế thực tế.']},
-{id:'mp',name:'Mã Hậu Pháo',cat:'Mã – Pháo',desc:'Mã đứng phía sau hoặc phối hợp với Pháo, tạo thế chiếu bí khi đối phương bị hạn chế đường chạy. Thường đòi hỏi Mã khống chế ô thoát và Pháo thực hiện đòn chiếu.',how:['Dùng Mã khống chế các điểm thoát quan trọng quanh cung Tướng.', 'Bố trí Pháo có ngòi hợp lệ để chiếu hoặc tạo đòn quyết định.', 'Kiểm tra các quân phòng thủ: bắt Mã, ăn Pháo hoặc mở đường cho Tướng chạy.'],remember:'Mã giữ cửa, Pháo ra đòn. Phải xác định đúng ngòi Pháo và ô Mã khống chế.',pieces:[['帥','r',4,9],['傌','r',5,2],['炮','r',4,5],['兵','r',4,7],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',0,2]],moves:['Mã đỏ áp sát khu vực cung Tướng và khống chế một số ô thoát.','Pháo đỏ cần có ngòi đúng vị trí để tạo nước chiếu; đây là sơ đồ khái niệm, không phải bài chiếu bí hoàn chỉnh.']},
-{id:'sp',name:'Song Pháo (重炮 / 双炮)',cat:'Pháo',desc:'Hai Pháo phối hợp tạo sức ép liên tục. Một Pháo có thể làm ngòi cho Pháo kia, hoặc hai Pháo thay nhau chiếu để buộc Tướng vào vị trí bất lợi.',how:['Tìm đường ngang/dọc thông tới cung Tướng.', 'Xác định Pháo nào là quân chiếu, quân nào làm ngòi; không được bỏ qua quân chắn.', 'Tính nước đổi ngòi hoặc chiếu liên tiếp để đối phương không thể hóa giải.'],remember:'Pháo muốn chiếu phải có đúng một quân làm ngòi trên đường ăn.',pieces:[['帥','r',4,9],['炮','r',4,4],['炮','r',1,6],['兵','r',4,6],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',0,2]],moves:['Quan sát hai đường tấn công của Pháo đỏ.','Trong một thế thực chiến, phải chỉ rõ quân làm ngòi cho từng nước chiếu; không thể chỉ dựa vào việc có hai Pháo.']},
-{id:'tc',name:'Thiên Địa Pháo',cat:'Pháo',desc:'Tên gọi một kiểu phối hợp Pháo tạo sức ép từ hai hướng hoặc hai tầng, khiến đối phương khó che chắn đồng thời. Cách bố trí cụ thể thay đổi theo thế cờ.',how:['Tạo hai hướng uy hiếp khác nhau vào cung Tướng.', 'Buộc đối phương dùng quân chắn hoặc đổi quân ở một hướng.', 'Khai thác hướng còn lại để tạo đòn chiếu hoặc bắt quân quyết định.'],remember:'Hai hướng công kích phải có liên hệ chiến thuật; không phải cứ đặt hai Pháo ở cao thấp là thành thế.',pieces:[['帥','r',4,9],['炮','r',0,5],['炮','r',7,3],['俥','r',4,6],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',8,2]],moves:['Nhận diện hai hướng Pháo đang nhắm tới khu vực Tướng.','Tìm cách phối hợp Xe hoặc quân chắn để một hướng công kích không bị hóa giải dễ dàng.']},
-{id:'wm',name:'Ngọa Tào Mã (卧槽马)',cat:'Mã',desc:'Mã nhảy vào vị trí sát cung Tướng, thường ở khu vực “ngọa tào”, tạo đòn chiếu và khống chế các ô thoát. Đây là hình ảnh chiến thuật rất thường gặp.',how:['Đưa Mã vào vị trí gần cung Tướng, thường tạo thế chiếu từ cánh.', 'Quân khác hỗ trợ khóa ô chạy hoặc bảo vệ Mã.', 'Tận dụng lúc Tướng bị hạn chế để chiếu bí hoặc thắng quân.'],remember:'Mã có thể vừa chiếu vừa khống chế ô thoát, nhưng phải kiểm tra xem Mã có bị ăn hay không.',pieces:[['帥','r',4,9],['傌','r',3,2],['俥','r',4,5],['兵','r',2,6],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',8,2]],moves:['Mã đỏ tiến gần cung Tướng, tạo sức ép từ cánh.','Xe và Tốt đỏ có nhiệm vụ hỗ trợ, hạn chế đường thoát.']},
-{id:'gj',name:'Quải Giác Mã (挂角马)',cat:'Mã',desc:'Mã chiếm vị trí ở góc cung Tướng, khống chế các điểm trọng yếu và phối hợp với Xe/Pháo để tạo sát.',how:['Tìm ô Mã có thể khống chế nhiều điểm quanh cung.', 'Dùng Xe hoặc Pháo chiếu từ hàng/lộ phù hợp.', 'Bảo vệ Mã và loại bỏ quân phòng thủ có thể giải vây.'],remember:'Sức mạnh của Mã nằm ở các ô nó khống chế, không chỉ ở nước chiếu.',pieces:[['帥','r',4,9],['傌','r',6,2],['炮','r',4,5],['兵','r',5,6],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',0,2]],moves:['Mã đỏ chiếm điểm gần góc cung, gây sức ép lên các ô thoát.','Pháo phối hợp theo đường dọc; cần kiểm tra ngòi và quân chắn trước khi kết luận có sát.']},
-{id:'sx',name:'Song Xa Thác (双车错)',cat:'Xe',desc:'Hai Xe phối hợp thay nhau chiếu hoặc khống chế các đường ngang dọc, khiến đối phương không kịp tổ chức phòng thủ.',how:['Đưa hai Xe vào các đường công kích có liên hệ.', 'Tạo nước chiếu buộc Tướng hoặc quân phòng thủ phải ứng phó.', 'Xe còn lại tận dụng sự lệch nhịp phòng thủ để chiếu tiếp hoặc bắt quân.'],remember:'Hai Xe phải phối hợp nhịp nhàng, không đứng chặn đường của nhau.',pieces:[['帥','r',4,9],['俥','r',2,4],['俥','r',6,5],['兵','r',4,6],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',0,2]],moves:['Hai Xe đỏ tạo sức ép từ hai đường khác nhau.','Tính thứ tự nước chiếu và khả năng chắn/ăn Xe của đối phương.']},
-{id:'db',name:'Đơn Đao Phó Hội',cat:'Thế đặc biệt',desc:'Một quân chủ lực đơn độc xâm nhập sâu, dựa vào vị trí và sự phối hợp sẵn có để tạo đòn tấn công bất ngờ. Tên gọi thường xuất hiện trong các thế cờ nghệ thuật.',how:['Quan sát quân chủ lực đã lọt sâu vào vị trí nào.', 'Tìm các quân đối phương bị ghim hoặc thiếu khả năng bảo vệ.', 'Tính các nước chiếu, bắt quân và đòn phối hợp tiếp theo.'],remember:'Đây là tên một kiểu thế/ý tưởng chiến thuật; cần xem đúng bố cục cụ thể mới kết luận được nước sát.',pieces:[['帥','r',4,9],['俥','r',4,3],['兵','r',3,6],['傌','r',5,4],['將','b',4,0],['士','b',3,0],['士','b',5,0],['車','b',0,2]],moves:['Một quân đỏ đã tiến sâu, các quân hỗ trợ tạo sức ép quanh cung.','Đánh giá xem quân xâm nhập có được bảo vệ và có đường chiếu thực sự hay không.']}
+(function(){
+'use strict';
+const files='abcdefghi';
+const chars={
+  r:{k:'帥',a:'仕',b:'相',n:'傌',r:'俥',c:'炮',p:'兵'},
+  b:{k:'將',a:'士',b:'象',n:'馬',r:'車',c:'砲',p:'卒'}
+};
+const pieceNames={k:'Tướng',a:'Sĩ',b:'Tượng',n:'Mã',r:'Xe',c:'Pháo',p:'Tốt'};
+const lessons=[
+{id:'mahoupao',title:'Mã Hậu Pháo',chinese:'马后炮',group:'Mã – Pháo',
+summary:'Mã vừa hạn chế các ô chạy quanh Tướng, vừa làm ngòi cho Pháo chiếu từ phía sau.',
+logic:['Mã đứng trên cùng đường dọc với Tướng đối phương, cách Tướng hai điểm.','Pháo đi vào phía sau Mã; Mã trở thành ngòi Pháo.','Mã khống chế hai ô chéo cạnh Tướng, còn Pháo kiểm soát ô ngay trước Tướng.'],
+fen:'4k4/9/4N4/9/9/9/9/7C1/9/4K4 r - - 0 1',
+moves:[{uci:'h3e3',label:'Pháo từ h3 sang e3. Mã ở e7 làm ngòi; nước chiếu bí được tạo thành.'}],
+ending:'Mã ở e7 khống chế d9 và f9; Pháo chiếu dọc cột e. Tướng Đen không còn ô hợp lệ.'},
+{id:'songphao',title:'Song Pháo',chinese:'重炮',group:'Pháo',
+summary:'Hai Pháo xếp cùng một đường với Tướng. Pháo phía trước làm ngòi cho Pháo phía sau.',
+logic:['Đặt Pháo thứ nhất trên đường chiếu vào Tướng.','Đưa Pháo thứ hai ra phía sau, cùng một hàng hoặc cột.','Không để đối phương bắt được một trong hai Pháo; quân chắn thay vào có thể trở thành ngòi cho đòn chiếu tiếp.'],
+fen:'3aka3/9/9/4C4/9/7C1/9/9/9/4K4 r - - 0 1',
+moves:[{uci:'h4e4',label:'Pháo từ h4 sang e4, dùng Pháo e6 làm ngòi và chiếu bí.'}],
+ending:'Hai Pháo nằm cùng cột e. Sĩ Đen giữ hai bên cung; Tướng không thể thoát hoặc đổi ngòi an toàn.'},
+{id:'thietmen',title:'Thiết Môn Thuyên',chinese:'铁门闩',group:'Pháo – Xe',
+summary:'Pháo trung lộ ghim quân phòng thủ; Xe vào vị trí cạnh Tướng để khóa cửa cung.',
+logic:['Pháo chiếm cột giữa và tạo thế ghim quân đứng trước Tướng.','Xe tiến vào một điểm cạnh Tướng, thường là vị trí Sĩ ban đầu.','Quân phòng thủ bị ghim không thể rời chỗ để bắt Xe; Tướng cũng không thể ăn Xe nếu bị Tướng đối phương bảo vệ.'],
+fen:'3ak4/4a4/4b4/4C4/9/9/9/5R3/9/5K3 r - - 0 1',
+moves:[{uci:'f3f9',label:'Xe từ f3 lên f9. Pháo trung lộ ghim Sĩ e8; Tướng Đỏ ở f0 bảo vệ Xe.'}],
+ending:'Xe chiếu ngang. Sĩ e8 không thể bắt Xe vì rời vị trí sẽ mở đường Pháo chiếu Tướng.'},
+{id:'wocaoma',title:'Ngọa Tào Mã',chinese:'卧槽马',group:'Mã',
+summary:'Mã tiến vào điểm sát cung Tướng, thường ở điểm trước Tượng nhà đối phương, tạo đòn chiếu từ cánh.',
+logic:['Đưa Mã tới điểm ngọa tào ở cánh đối phương.','Kiểm tra chân Mã, tránh để quân chắn làm Mã mất khả năng chiếu.','Dùng Xe hoặc quân khác khóa ô chạy còn lại của Tướng.'],
+fen:'3ka4/4a4/9/7N1/9/5R3/9/9/9/4K4 r - - 0 1',
+moves:[{uci:'h6g8',label:'Mã từ h6 nhảy tới g8, chiếu qua chân f8; Xe f4 khóa ô f9.'}],
+ending:'Mã g8 chiếu Tướng e9; Xe f4 khống chế f9. Sĩ Đen không thể tháo gỡ đòn chiếu.'},
+{id:'songxathac',title:'Song Xa Thác',chinese:'双车错',group:'Song Xe',
+summary:'Hai Xe lần lượt chiếu ở hai hàng khác nhau, đẩy Tướng vào vị trí không còn đường thoát.',
+logic:['Xe thứ nhất chiếu ngang, buộc Tướng phải rời hàng đang đứng.','Xe thứ hai chuyển sang hàng mới của Tướng để tiếp tục chiếu.','Xe thứ nhất vẫn khóa đường quay lại, tạo phối hợp hai nhịp.'],
+fen:'9/4k4/9/4P4/9/9/9/7R1/R8/4K4 r - - 0 1',
+moves:[
+{uci:'h2h8',label:'Xe h2 lên h8, chiếu ngang Tướng e8.'},
+{uci:'e8e9',label:'Tướng Đen từ e8 lên e9. Đây là nước chạy hợp lệ duy nhất.'},
+{uci:'a1a9',label:'Xe a1 lên a9, chiếu bí trên hàng 9; Xe h8 vẫn khóa đường trở lại.'}
+],
+forcedReply:'e8e9',
+ending:'Xe h8 khóa hàng 8, Xe a9 chiếu trên hàng 9; Tốt e6 khống chế e7. Tướng Đen hết nước đi.'},
+{id:'guajiaoma',title:'Quải Giác Mã',chinese:'挂角马',group:'Mã – Tốt',
+summary:'Mã chiếu từ góc cung gần sông; Tốt đã qua sông phối hợp khóa ô trước Tướng.',
+logic:['Mã chiếm góc cung phía gần sông, tại đây Mã có thể chiếu Tướng.','Hai Sĩ đối phương lấp hai ô cạnh Tướng.','Tốt đã qua sông khống chế ô còn lại và ngăn Sĩ bước ra đỡ đòn.'],
+fen:'3aka3/3P5/9/9/6N2/9/9/9/9/4K4 r - - 0 1',
+moves:[{uci:'g5f7',label:'Mã từ g5 nhảy tới f7, chiếu qua chân e8; Tốt d8 khóa ô e8.'}],
+ending:'Hai Sĩ giữ hai bên cung; Tốt d8 khống chế e8. Tướng không thể chạy hoặc bắt Mã.'},
+{id:'tiandipao',title:'Thiên Địa Pháo',chinese:'天地炮',group:'Hai Pháo',
+summary:'Một Pháo giữ trung lộ, Pháo còn lại đánh hàng đáy. Tượng của đối phương có thể trở thành ngòi cho đòn thứ hai.',
+logic:['Pháo trung lộ ghim Sĩ qua Tượng, khiến Sĩ không thể rời vị trí.','Pháo thứ hai tiến xuống hàng đáy và sử dụng Tượng làm ngòi.','Tốt hỗ trợ khóa đường di chuyển của Tượng làm ngòi.'],
+fen:'2b1k4/1P2a4/4b4/9/4C4/9/C8/9/9/4K4 r - - 0 1',
+moves:[{uci:'a3a9',label:'Pháo từ a3 lên a9, dùng Tượng c9 làm ngòi để chiếu bí.'}],
+ending:'Pháo a9 chiếu qua Tượng c9; Pháo e5 ghim Sĩ e8 qua Tượng e7. Hai hướng hỗ trợ lẫn nhau.'},
+{id:'bitcung',title:'Bịt Cung',chinese:'闷宫',group:'Pháo',
+summary:'Hai Sĩ tự hạn chế đường đi của nhau. Một Pháo có thể tận dụng Sĩ làm ngòi để chiếu bí.',
+logic:['Tướng ở vị trí ban đầu; một Sĩ đứng cạnh Tướng trên hàng đáy.','Sĩ còn lại đứng ở điểm ngay trước Tướng, khiến cung bị bó hẹp.','Pháo chiếu qua Sĩ cạnh Tướng; Sĩ đó không thể rời vị trí vì ô duy nhất bị quân mình chiếm.'],
+fen:'4ka3/4a4/9/9/6C2/9/9/9/9/4K4 r - - 0 1',
+moves:[{uci:'g4g9',label:'Pháo từ g4 lên g9, chiếu qua Sĩ f9.'}],
+ending:'Sĩ f9 làm ngòi cho Pháo; Sĩ e8 chặn đường giải vây. Tướng Đen hết nước hợp lệ.'}
 ];
-let current=0,step=0,selected=null,flip=false,done=JSON.parse(localStorage.getItem('xiangqiLearned')||'[]'),boardPieces=[];
-const $=s=>document.querySelector(s);
-function setBoard(){boardPieces=(data[current].pieces||[]).map(p=>[...p]);renderBoard();$('#boardTitle').textContent=data[current].name;$('#moveText').textContent=data[current].moves[0]}
-function renderBoard(){const b=$('#board');b.innerHTML='';let arr=Array.from({length:10},()=>Array(9).fill(null));boardPieces.forEach(p=>{if(p[2]>=0&&p[2]<9&&p[3]>=0&&p[3]<10)arr[p[3]][p[2]]=p});for(let vr=0;vr<10;vr++)for(let vc=0;vc<9;vc++){let r=flip?9-vr:vr,c=flip?8-vc:vc,cell=document.createElement('div');cell.className='sq';let p=arr[r][c];if(p){let el=document.createElement('button');el.className='piece '+p[1]+(selected===p?' sel':'');el.textContent=p[0];el.title=(p[1]==='r'?'Đỏ':'Đen')+' '+p[0];el.onclick=()=>{selected=p;renderBoard()};cell.append(el)}else cell.onclick=()=>{if(selected){selected[2]=c;selected[3]=r;selected=null;renderBoard()}};b.append(cell)}}
-function renderLesson(){let d=data[current];$('#lessonTitle').textContent=d.name;$('#lesson').innerHTML='<p><b>Nhóm:</b> '+d.cat+'</p><p>'+d.desc+'</p><h3>Cách nhận biết và triển khai</h3><ol>'+d.how.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="step"><strong>Ghi nhớ:</strong> '+d.remember+'</div><h3>Diễn biến minh họa</h3><p>'+d.moves[Math.min(step,d.moves.length-1)]+'</p>';$('#tabs').innerHTML=data.map((x,i)=>'<button class="tab '+(i===current?'active':'')+'" data-i="'+i+'">'+(i+1)+'</button>').join('');$('#tabs').querySelectorAll('button').forEach(x=>x.onclick=()=>select(+x.dataset.i));$('#progressText').textContent='Đã học '+done.length+'/'+data.length+' sát pháp';$('#progress').style.width=(done.length/data.length*100)+'%';$('#learned').textContent=done.includes(d.id)?'✓ Đã đánh dấu học':'✓ Đánh dấu đã học';$('#list').innerHTML=filtered().map((x)=>'<button class="item '+(x.i===current?'active':'')+'" data-i="'+x.i+'"><b>'+x.name+'</b><small>'+x.cat+' · '+(done.includes(x.id)?'Đã học':'Chưa học')+'</small></button>').join('')||'<p>Không tìm thấy sát pháp.</p>';$('#list').querySelectorAll('button').forEach(x=>x.onclick=()=>select(+x.dataset.i))}
-function filtered(){let q=$('#search').value.toLowerCase();return data.map((x,i)=>({...x,i})).filter(x=>(x.name+' '+x.cat).toLowerCase().includes(q))}
-function select(i){current=(i+data.length)%data.length;step=0;selected=null;setBoard();renderLesson()}
-$('#prev').onclick=()=>{step=Math.max(0,step-1);$('#moveText').textContent=data[current].moves[step]||data[current].moves[0];renderLesson()};
-$('#next').onclick=()=>{step=Math.min(data[current].moves.length-1,step+1);$('#moveText').textContent=data[current].moves[step];renderLesson()};
-$('#start').onclick=()=>{step=0;setBoard();renderLesson()};
-$('#learned').onclick=()=>{let id=data[current].id;done=done.includes(id)?done.filter(x=>x!==id):[...done,id];localStorage.setItem('xiangqiLearned',JSON.stringify(done));renderLesson()};
-$('#nextLesson').onclick=()=>select(current+1);$('#search').oninput=renderLesson;// Board orientation control is not present in this version; avoid binding a missing element.
-select(0);
-</script></body></html>
+let game=null, currentLesson=null, mode='practice', moveIndex=0, flipped=false, selected=null, legalTargets=[], verified=[], learned=new Set(), messageTimer=null;
+const $=id=>document.getElementById(id);
+function safeGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function safeSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function loadLearned(){try{const v=JSON.parse(safeGet('xiangqiLearnedV2')||'[]');learned=new Set(Array.isArray(v)?v:[])}catch(e){learned=new Set()}}
+function showFeedback(text,kind){const el=$('feedback');el.textContent=text;el.className='feedback'+(kind?' '+kind:'')}
+function fmtSquare(s){return s.toUpperCase()}
+function moveText(m){return fmtSquare(m.slice(0,2))+' → '+fmtSquare(m.slice(2,4))}
+function verifyLesson(p){
+  try{
+    const validator=new window.Xiangqi();
+    const check=validator.validate_fen(p.fen);
+    if(!check.valid)return {ok:false,why:'Sơ đồ không hợp lệ: '+check.error};
+    const sim=new window.Xiangqi(p.fen);
+    for(let i=0;i<p.moves.length;i++){
+      if(i===1&&p.forcedReply){
+        const replies=sim.moves();
+        if(replies.length!==1||replies[0]!==p.forcedReply)return {ok:false,why:'Nước đáp trả không phải nước duy nhất theo bộ luật.'};
+      }
+      const result=sim.move(p.moves[i].uci);
+      if(!result)return {ok:false,why:'Nước '+p.moves[i].uci+' không hợp lệ.'};
+    }
+    if(!sim.in_check()||!sim.in_checkmate())return {ok:false,why:'Chuỗi nước chưa kết thúc bằng chiếu bí.'};
+    return {ok:true,why:'Thế cờ hợp lệ; chuỗi nước kết thúc bằng chiếu bí.'};
+  }catch(e){return {ok:false,why:'Lỗi kiểm tra: '+(e&&e.message?e.message:'không xác định')}}
+}
+function verifyAll(){
+  verified=lessons.map(p=>({lesson:p,result:verifyLesson(p)}));
+  const passed=verified.filter(x=>x.result.ok).length;
+  $('puzzleStatus').textContent='Thế sát đạt kiểm tra: '+passed+'/'+lessons.length;
+  $('puzzleStatus').className='statuspill '+(passed===lessons.length?'ok':'warn');
+  return passed;
+}
+function renderBoard(){
+  const board=$('board');board.textContent='';
+  const currentTurn=game.turn();
+  const checked=game.in_check();
+  const legalSet=new Set(legalTargets.map(m=>m.slice(2,4)));
+  for(let vr=0;vr<10;vr++){
+    for(let vc=0;vc<9;vc++){
+      const rank=flipped?vr:9-vr;
+      const col=flipped?8-vc:vc;
+      const sq=files[col]+rank;
+      const p=game.get(sq);
+      const cell=document.createElement('button');
+      cell.type='button';cell.className='square';cell.dataset.square=sq;
+      cell.setAttribute('role','gridcell');
+      cell.setAttribute('aria-label',sq+(p?' '+(p.color==='r'?'Đỏ ':'Đen ')+pieceNames[p.type]:' ô trống'));
+      if(selected===sq)cell.classList.add('selected');
+      if(legalSet.has(sq))cell.classList.add(p?'capture':'legal');
+      if(p&&p.type==='k'&&p.color===currentTurn&&checked)cell.classList.add('checked');
+      if(p){
+        const token=document.createElement('span');
+        token.className='piece '+(p.color==='r'?'red':'black');
+        token.textContent=chars[p.color][p.type]||'?';
+        cell.appendChild(token);
+      }
+      board.appendChild(cell);
+    }
+  }
+  $('turn').textContent='Lượt '+(currentTurn==='r'?'Đỏ':'Đen');
+  $('turn').style.color=currentTurn==='r'?'#9f2b25':'#2b2922';
+  const history=game.history({verbose:true});
+  const list=$('moveList');list.textContent='';
+  if(!history.length){const li=document.createElement('li');li.textContent='Chưa có nước đi.';list.appendChild(li)}
+  history.forEach((m,i)=>{
+    const li=document.createElement('li');
+    li.textContent=(i+1)+'. '+(m.color==='r'?'Đỏ ':'Đen ')+pieceNames[m.piece]+' '+moveText(m.iccs||m.from+m.to)+(m.captured?' (ăn quân)':'');
+    list.appendChild(li);
+  });
+  $('undo').disabled=history.length===0;
+  $('prevStep').disabled=mode!=='lesson'||moveIndex===0;
+  $('nextStep').disabled=mode!=='lesson'||!currentLesson||moveIndex>=currentLesson.moves.length;
+  if(mode==='lesson'&&currentLesson){
+    const isEnd=game.in_checkmate();
+    $('boardTitle').textContent=currentLesson.title;
+    if(isEnd)showFeedback('Chiếu bí đã được bộ luật xác nhận. '+currentLesson.ending,'good');
+  }else{
+    $('boardTitle').textContent='Bàn cờ luyện tập';
+    if(game.in_checkmate())showFeedback('Chiếu bí! Bên tới lượt không còn nước đi hợp lệ.','good');
+    else if(game.in_check())showFeedback('Tướng đang bị chiếu. Hãy chọn một nước hợp lệ để thoát chiếu.','bad');
+    else if(game.in_stalemate())showFeedback('Bên tới lượt không còn nước đi hợp lệ. Theo luật cờ Tướng, bên đó thua.','bad');
+  }
+}
+function renderLessonContent(){
+  const box=$('lessonContent');
+  if(!currentLesson){$('lessonTitle').textContent='Thư viện sát pháp';$('lessonMeta').textContent='Chọn bài học trong danh mục';box.innerHTML='<p>Chọn một thế sát để xem cách phối hợp và diễn biến. Mỗi bài chỉ được mở khi vượt qua kiểm tra luật và chiếu bí.</p>';return}
+  $('lessonTitle').textContent=currentLesson.title;
+  $('lessonMeta').textContent=currentLesson.chinese+' · '+currentLesson.group;
+  box.textContent='';
+  const desc=document.createElement('p');desc.className='lesson-desc';desc.textContent=currentLesson.summary;box.appendChild(desc);
+  const h=document.createElement('h3');h.textContent='Cách nhận biết';box.appendChild(h);
+  const ol=document.createElement('ol');ol.className='lesson-steps';
+  currentLesson.logic.forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.appendChild(li)});box.appendChild(ol);
+  const detail=document.createElement('div');detail.className='lesson-box';
+  const strong=document.createElement('strong');strong.textContent='Diễn biến mẫu';detail.appendChild(strong);
+  const steps=document.createElement('ol');steps.className='lesson-steps';
+  currentLesson.moves.forEach((m,i)=>{const li=document.createElement('li');li.textContent=m.label;steps.appendChild(li)});detail.appendChild(steps);
+  const ending=document.createElement('p');ending.textContent=currentLesson.ending;ending.style.margin='8px 0 0';detail.appendChild(ending);box.appendChild(detail);
+  const status=document.createElement('p');status.className='note';status.textContent='Đã kiểm tra: vị trí hợp lệ, từng nước đi hợp lệ và nước cuối tạo chiếu bí bằng bộ luật cờ Tướng.';box.appendChild(status);
+  $('learned').textContent=learned.has(currentLesson.id)?'✓ Đã học bài này':'✓ Đánh dấu đã học';
+}
+function renderLessonList(){
+  const q=$('search').value.trim().toLocaleLowerCase('vi');
+  const list=$('lessonList');list.textContent='';
+  const shown=verified.filter(x=>x.result.ok&&(!q||(x.lesson.title+' '+x.lesson.chinese+' '+x.lesson.group).toLocaleLowerCase('vi').includes(q)));
+  if(!shown.length){const p=document.createElement('div');p.className='empty';p.textContent='Không tìm thấy bài đã được xác minh.';list.appendChild(p)}
+  shown.forEach(x=>{
+    const p=x.lesson;const button=document.createElement('button');button.type='button';button.className='lesson-card'+(currentLesson&&currentLesson.id===p.id?' active':'');
+    const b=document.createElement('b');b.textContent=p.title;const small=document.createElement('small');small.textContent=p.chinese+' · '+p.group+' · '+(learned.has(p.id)?'Đã học':'Chưa học');
+    button.append(b,small);button.addEventListener('click',()=>loadLesson(p.id));list.appendChild(button);
+  });
+  const n=verified.filter(x=>x.result.ok).length;
+  $('progressText').textContent='Đã học '+learned.size+'/'+n+' bài';
+  const pct=n?Math.round(learned.size/n*100):0;
+  $('progressPct').textContent=pct+'%';$('progress').style.width=pct+'%';
+}
+function renderAll(){renderBoard();renderLessonContent();renderLessonList()}
+function loadLesson(id){
+  const item=verified.find(x=>x.lesson.id===id&&x.result.ok);
+  if(!item){showFeedback('Bài này chưa vượt qua kiểm tra nên đang bị khóa.','bad');return}
+  currentLesson=item.lesson;mode='lesson';moveIndex=0;selected=null;legalTargets=[];
+  game=new window.Xiangqi(currentLesson.fen);
+  $('boardTitle').textContent=currentLesson.title;
+  showFeedback('Đang xem thế ban đầu. Bấm “Nước tiếp” để phát từng nước trong lời giải.','');
+  renderAll();
+}
+function startPractice(){
+  game=new window.Xiangqi();currentLesson=null;mode='practice';moveIndex=0;selected=null;legalTargets=[];
+  showFeedback('Luyện cờ tự do: chọn quân đúng lượt rồi chạm ô đến. Bộ luật sẽ từ chối nước đi sai.','');
+  renderAll();renderLessonContent();
+}
+function nextStep(){
+  if(mode!=='lesson'||!currentLesson||moveIndex>=currentLesson.moves.length)return;
+  const move=currentLesson.moves[moveIndex];
+  const result=game.move(move.uci);
+  if(!result){showFeedback('Lời giải bị chặn vì nước đi không hợp lệ. Bài này được khóa để tránh dạy sai.','bad');return}
+  moveIndex++;selected=null;legalTargets=[];
+  showFeedback(move.label,'');
+  renderBoard();
+}
+function previousStep(){
+  if(mode!=='lesson'||moveIndex===0)return;
+  game.undo();moveIndex--;selected=null;legalTargets=[];
+  showFeedback('Đã lùi về trước một nước. Bấm “Nước tiếp” để xem lại.','');
+  renderBoard();
+}
+function undoMove(){
+  if(!game.undo())return;
+  if(mode==='lesson'&&moveIndex>0)moveIndex--;
+  selected=null;legalTargets=[];
+  showFeedback('Đã hoàn tác một nước.','');
+  renderBoard();
+}
+function squareClick(sq){
+  if(mode==='lesson'){showFeedback('Bài mẫu đang ở chế độ xem lời giải. Bấm “Luyện cờ tự do” để tự đi quân.','');return}
+  const piece=game.get(sq);
+  if(selected){
+    const uci=selected+sq;
+    if(legalTargets.includes(uci)){
+      const moved=game.move(uci);
+      if(moved){selected=null;legalTargets=[];showFeedback((moved.color==='r'?'Đỏ ':'Đen ')+pieceNames[moved.piece]+' '+moveText(uci)+(moved.captured?' — đã ăn quân.':'.'),'');renderBoard();return}
+    }
+    if(piece&&piece.color===game.turn()){
+      selected=sq;legalTargets=game.moves({square:sq});
+      showFeedback(legalTargets.length?'Đã chọn '+pieceNames[piece.type]+'. Các ô được tô xanh là nước đi hợp lệ.':'Quân này hiện không có nước đi hợp lệ.','');
+    }else{
+      showFeedback('Nước đi không hợp lệ. Chọn một ô được đánh dấu hoặc chọn quân khác.','bad');
+      selected=null;legalTargets=[];
+    }
+  }else if(piece){
+    if(piece.color!==game.turn()){showFeedback('Chưa đến lượt quân này. Lượt hiện tại: '+(game.turn()==='r'?'Đỏ':'Đen')+'.','bad');return}
+    selected=sq;legalTargets=game.moves({square:sq});
+    showFeedback(legalTargets.length?'Đã chọn '+pieceNames[piece.type]+'. Chạm ô đích màu xanh để đi.':'Quân này hiện không có nước đi hợp lệ.','');
+  }else{
+    showFeedback('Hãy chạm vào một quân bên lượt đi.','');
+  }
+  renderBoard();
+}
+function toggleLearned(){
+  if(!currentLesson)return;
+  if(learned.has(currentLesson.id))learned.delete(currentLesson.id);else learned.add(currentLesson.id);
+  safeSet('xiangqiLearnedV2',JSON.stringify(Array.from(learned)));
+  renderLessonContent();renderLessonList();
+}
+function nextLesson(){
+  const items=verified.filter(x=>x.result.ok).map(x=>x.lesson);
+  if(!items.length)return;
+  const i=currentLesson?items.findIndex(x=>x.id===currentLesson.id):-1;
+  loadLesson(items[(i+1)%items.length].id);
+}
+function init(){
+  if(typeof window.Xiangqi!=='function'){
+    $('engineStatus').textContent='Không tải được bộ luật';$('engineStatus').className='statuspill warn';
+    showFeedback('Không tải được tệp luật cờ. Hãy tải lại trang hoặc kiểm tra kết nối.','bad');return;
+  }
+  loadLearned();
+  game=new window.Xiangqi();
+  const legalCount=game.moves().length;
+  const pieces=game.board().flat().filter(Boolean).length;
+  const engineOK=legalCount===44&&pieces===32;
+  $('engineStatus').textContent=engineOK?'Bộ luật hoạt động · 44 nước đầu':'Kiểm tra bộ luật không đạt';
+  $('engineStatus').className='statuspill '+(engineOK?'ok':'warn');
+  const passed=verifyAll();
+  if(!engineOK){showFeedback('Bộ luật chưa vượt qua kiểm tra bàn cờ chuẩn; chế độ luyện tự do đã bị khóa.','bad');$('practice').disabled=true}
+  renderAll();
+  const first=verified.find(x=>x.result.ok);
+  if(first)loadLesson(first.lesson.id);
+  else showFeedback('Chưa có thế sát nào vượt qua kiểm tra. Không hiển thị bài giải chưa xác minh.','bad');
+  $('board').addEventListener('click',event=>{const cell=event.target.closest('[data-square]');if(cell)squareClick(cell.dataset.square)});
+  $('nextStep').addEventListener('click',nextStep);
+  $('prevStep').addEventListener('click',previousStep);
+  $('undo').addEventListener('click',undoMove);
+  $('practice').addEventListener('click',startPractice);
+  $('flip').addEventListener('click',()=>{flipped=!flipped;renderBoard()});
+  $('learned').addEventListener('click',toggleLearned);
+  $('nextLesson').addEventListener('click',nextLesson);
+  $('search').addEventListener('input',renderLessonList);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
