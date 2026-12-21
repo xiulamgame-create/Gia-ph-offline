@@ -391,7 +391,19 @@ function renderBackup(host) {
       if (rows.some(row => !row.id || !row.person || typeof row.person !== 'object')) throw new Error('Tệp có hồ sơ không hợp lệ.');
       const { error } = await db.from('family_members').upsert(rows, { onConflict: 'id' });
       if (error) throw error;
-      await logAction('Khôi phục sao lưu dạng nhập gộp', { restored_members: rows.length, file: file.name });
+      const restoredProposals = Array.isArray(data.proposals) ? data.proposals : [];
+      if (restoredProposals.length) {
+        const proposalRows = restoredProposals.map(row => ({
+          id: row.id, family_id: family.id, submitted_by: row.submitted_by, action: row.action,
+          member_id: row.member_id || null, proposed_person: row.proposed_person || null,
+          old_person: row.old_person || null, status: row.status || 'pending',
+          owner_note: row.owner_note || null, created_at: row.created_at || new Date().toISOString(),
+          reviewed_at: row.reviewed_at || null
+        }));
+        const { error: proposalError } = await db.from('family_proposals').upsert(proposalRows, { onConflict: 'id' });
+        if (proposalError) throw proposalError;
+      }
+      await logAction('Khôi phục sao lưu dạng nhập gộp', { restored_members: rows.length, restored_proposals: restoredProposals.length, file: file.name });
       toast('Đã khôi phục ' + rows.length + ' hồ sơ.'); await refresh();
     } catch (e) { toast(e.message || 'Không thể khôi phục dữ liệu.'); }
   };
