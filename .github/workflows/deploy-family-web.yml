@@ -29,6 +29,8 @@ jobs:
           test -f web/app.js
           test -f web/config.js
           test -f web/schema.sql
+      - name: Check JavaScript syntax
+        run: node --input-type=module --check < web/app.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
