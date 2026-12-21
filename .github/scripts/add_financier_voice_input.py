@@ -119,9 +119,9 @@ if 'setupVoiceEntry()' not in src:
         val withUnitPattern = Regex("(\\d[\\d.,]*)\\s*(ty|ti|trieu|tr|nghin|ngan|k|dong|d)\\b")
         val match = withUnitPattern.find(text) ?: Regex("\\d[\\d.,]*").findAll(text).lastOrNull()
         if (match != null) {
-            val raw = (match.groups.getOrNull(1)?.value ?: match.value).replace(".", "").replace(",", "")
+            val raw = (match.groupValues.getOrNull(1) ?: match.value).replace(".", "").replace(",", "")
             val base = raw.toLongOrNull() ?: return null
-            val unit = match.groups.getOrNull(2)?.value.orEmpty()
+            val unit = match.groupValues.getOrNull(2).orEmpty()
             val multiplier = when (unit) {
                 "ty", "ti" -> 1_000_000_000L
                 "trieu", "tr" -> 1_000_000L
