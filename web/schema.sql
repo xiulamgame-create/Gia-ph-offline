@@ -21,3 +21,23 @@ create policy "owner reads audit" on public.family_audit for select to authentic
 create policy "family writes audit" on public.family_audit for insert to authenticated with check(actor_id=auth.uid() and public.is_family_member(family_id));
 -- Invite người thân qua Authentication > Users > Invite user, sau đó owner thêm:
 -- insert into public.family_access(family_id,user_id,role) values('FAMILY_UUID','INVITED_USER_UUID','contributor');
+
+-- Enforce read-only accounts at the database layer, not only in the browser UI.
+create or replace function public.is_family_contributor(fid uuid)
+returns boolean
+language sql stable security definer
+set search_path=public
+as $$
+  select exists(
+    select 1 from public.family_settings f
+    where f.id=fid and f.owner_id=auth.uid()
+  ) or exists(
+    select 1 from public.family_access a
+    where a.family_id=fid and a.user_id=auth.uid() and a.role='contributor'
+  )
+$$;
+alter function public.is_family_contributor(uuid) owner to postgres;
+drop policy if exists "family submits proposals" on public.family_proposals;
+create policy "contributors submit proposals" on public.family_proposals
+  for insert to authenticated
+  with check(submitted_by=auth.uid() and public.is_family_contributor(family_id));
