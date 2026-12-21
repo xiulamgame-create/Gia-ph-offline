@@ -6,14 +6,14 @@
 - Hồ sơ thành viên: tên, danh xưng, giới tính, năm sinh/mất, quê quán, ghi chú, ảnh, cha/mẹ thứ nhất, cha/mẹ thứ hai và vợ/chồng.
 - Chủ sở hữu thêm/sửa/xóa trực tiếp; thành viên cộng tác chỉ gửi đề xuất; chủ sở hữu duyệt hoặc từ chối.
 - Cảnh báo khi một hồ sơ đã thay đổi sau thời điểm gửi đề xuất.
-- Quản lý quyền contributor (gửi đề xuất) và viewer (chỉ xem) cho tài khoản đã tồn tại.
+- Chủ sở hữu cấp hoặc thu hồi quyền người thân; người thân chỉ gửi đề xuất, không sửa trực tiếp dữ liệu chính thức.
 - Nhật ký hoạt động; tải bản sao lưu JSON; khôi phục nhập gộp theo mã hồ sơ; in cây gia phả.
 - Giao diện responsive cho điện thoại và máy tính.
 
 ## Cấu hình bảo mật
 - config.js chỉ chứa URL Supabase, publishable/anon key và Family ID. Không bao giờ đưa service_role key vào trình duyệt.
 - Tắt đăng ký tài khoản công khai. Chủ sở hữu mời tài khoản người thân trong Supabase Authentication → Users, sau đó cấp quyền trong tab Phân quyền của website bằng User ID.
-- Với database đã tạo từ trước, chạy một lần nội dung migrations/2026-12-21-contributor-only-proposals.sql trong Supabase SQL Editor. Migration này chặn tài khoản viewer gửi đề xuất trực tiếp qua API, không chỉ bằng nút trên giao diện.
+- Migration migrations/2026-12-21-contributor-only-proposals.sql là lớp bảo vệ bổ sung nếu gia đình đang có hoặc sau này tạo tài khoản viewer (chỉ xem). Vai trò cấp qua website hiện tại chỉ là contributor, đúng theo quy tắc người thân được gửi đề xuất.
 - Schema mới đầy đủ có trong schema.sql.
 
 ## Sao lưu và khôi phục
