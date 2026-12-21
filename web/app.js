@@ -101,9 +101,16 @@ async function load() {
 function field(label, name, value = '', type = 'text') {
   return '<label class="field">' + label + '<input name="' + name + '" type="' + type + '" value="' + esc(value) + '"></label>';
 }
+function isDescendant(ancestorId, candidateId, visited = new Set()) {
+  if (!ancestorId || !candidateId || visited.has(ancestorId)) return false;
+  visited.add(ancestorId);
+  const children = people.filter(x => parentIds(x).includes(ancestorId));
+  if (children.some(x => x.id === candidateId)) return true;
+  return children.some(x => isDescendant(x.id, candidateId, visited));
+}
 function parentSelect(label, name, selected, excludeId) {
   return '<label class="field">' + label + '<select name="' + name + '"><option value="">Chưa chọn</option>' +
-    people.filter(x => x.id !== excludeId).map(x => '<option value="' + esc(x.id) + '" ' + (selected === x.id ? 'selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
+    people.filter(x => x.id !== excludeId && (!excludeId || !isDescendant(excludeId, x.id))).map(x => '<option value="' + esc(x.id) + '" ' + (selected === x.id ? 'selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
 }
 function personForm(p, editing) {
   p = p || {};
