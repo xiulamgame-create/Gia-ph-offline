@@ -160,3 +160,28 @@ footer{font-size:11px;letter-spacing:.3px;color:#8c948a}
 @media(max-width:520px){header{min-height:128px;padding:22px 18px}.brand-mark{width:50px;height:50px;font-size:29px;border-radius:15px}.brand-copy>span{font-size:8px;letter-spacing:1.5px}.brand-copy h1{font-size:24px}.brand-copy p{font-size:11px}.offline-pill{font-size:8px;padding:6px 7px}main{padding:16px 12px 30px}.panel{padding:17px 14px;border-radius:17px}.panel-heading h2{font-size:22px}.tree-viewport{min-height:340px;height:64vh}.personrow{min-width:135px;max-width:160px}.generation-members{flex-wrap:nowrap}.main-nav{justify-content:flex-start}.stats>div{min-height:88px;padding:15px}.stats b{font-size:29px}}
 
 .member-delete{display:block;width:100%;margin-top:10px;padding:11px 14px;background:#f8e9e5!important;color:#995447!important;box-shadow:none!important;border:1px solid #edc9c0!important}.detail-card .member-delete{margin-top:12px}
+
+/* Mobile-first cleanup: readable member cards, no controls inside tree nodes */
+.personrow{box-sizing:border-box!important;width:190px!important;min-width:0!important;max-width:190px!important;padding:10px!important;border-radius:15px!important;overflow:hidden!important}
+.person-open{width:100%;min-width:0;display:block}
+.person-open .person-main{display:flex;align-items:center;gap:10px;min-width:0}
+.person-info{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%;overflow:hidden}
+.person-info strong{display:block;width:100%;max-width:100%;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal;line-height:1.25;font-size:13px!important}
+.person-info .rank-title{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.person-info .person-meta{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3;margin-top:4px}
+.person-info .tree-status{display:inline-block;margin-top:6px;padding:3px 7px;border-radius:99px;background:#e5f4e8;font-size:10px!important}
+.status-deceased .tree-status{background:#fde8e6}
+.person-tools{display:none!important}
+.avatar{width:42px!important;height:42px!important;flex:0 0 42px!important}
+.couple{gap:8px!important;white-space:normal!important}
+.couple-link{flex:0 0 10px}
+.tree-canvas{padding:24px 16px 34px!important;gap:18px!important}
+.family-unit>.children{gap:12px!important}
+.zoombar{flex-wrap:nowrap!important;gap:6px!important}
+.zoombar button{padding:9px 11px!important;min-width:38px!important;white-space:nowrap}
+.zoombar #zoom-reset{font-size:12px}
+.bgtools{flex-wrap:nowrap!important;overflow-x:auto!important;padding:2px 0 8px;scrollbar-width:thin}
+.bgtools>*{flex:0 0 auto}
+.bgtools .filebtn,.bgtools button{padding:8px 11px!important;white-space:nowrap}
+.main-nav{padding-top:max(8px,env(safe-area-inset-top))!important}
+@media(max-width:520px){.personrow{width:176px!important;max-width:176px!important;padding:9px!important}.person-info strong{font-size:12px!important}.tree-canvas{padding-left:12px!important;padding-right:12px!important}.tree-viewport{height:58vh!important;min-height:300px!important}}
