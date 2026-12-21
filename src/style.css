@@ -17,3 +17,12 @@
 .tree{padding:10px 2px 18px}
 .relation{color:#8b5c44!important;font-weight:600}
 label[hidden]{display:none!important}
+
+.zoombar{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.zoombar button{padding:8px 13px;min-width:40px}
+.zoombar #zoom-reset{background:#e8efe9;color:#24553f}
+.zoombar span{font-size:12px;color:#64736a;font-weight:700;margin-left:auto}
+.tree-viewport{width:100%;height:min(65vh,620px);min-height:260px;overflow:auto;border:1px solid #e3e9e2;border-radius:12px;background:#fbfcfa;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.tree-stage{position:relative;min-width:100%;min-height:100%}
+.tree-canvas{position:absolute;top:0;left:0;width:max-content;min-width:100%;display:flex;justify-content:center;align-items:flex-start;transform-origin:top left;padding:18px 14px 28px}
+.tree-canvas>.person{margin:0 10px}
