@@ -79,3 +79,6 @@ button:disabled{opacity:.6;cursor:wait;transform:none;filter:none}
   .person{break-inside:avoid;box-shadow:none}
   .modal-backdrop{display:none!important}
 }
+
+.text-link{color:#315e46;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.text-link:hover{color:#987844}
