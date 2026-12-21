@@ -220,6 +220,8 @@ function verifyLesson(p){
     const check=validator.validate_fen(p.fen);
     if(!check.valid)return {ok:false,why:'Sơ đồ không hợp lệ: '+check.error};
     const sim=new window.Xiangqi(p.fen);
+    if(sim.turn()!=='r')return {ok:false,why:'Bên giải không phải lượt Đỏ.'};
+    if(sim.in_check())return {ok:false,why:'Tướng bên giải đã bị chiếu ngay từ thế ban đầu.'};
     for(let i=0;i<p.moves.length;i++){
       if(i===1&&p.forcedReply){
         const replies=sim.moves();
@@ -228,6 +230,7 @@ function verifyLesson(p){
       const result=sim.move(p.moves[i].uci);
       if(!result)return {ok:false,why:'Nước '+p.moves[i].uci+' không hợp lệ.'};
     }
+    if(sim.turn()!=='b')return {ok:false,why:'Bên phòng thủ không phải lượt Đen sau nước cuối.'};
     if(!sim.in_check()||!sim.in_checkmate())return {ok:false,why:'Chuỗi nước chưa kết thúc bằng chiếu bí.'};
     return {ok:true,why:'Thế cờ hợp lệ; chuỗi nước kết thúc bằng chiếu bí.'};
   }catch(e){return {ok:false,why:'Lỗi kiểm tra: '+(e&&e.message?e.message:'không xác định')}}
