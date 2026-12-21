@@ -52,3 +52,7 @@ label[hidden]{display:none!important}
 .family-unit>.children>.family-unit:before{content:'';position:absolute;top:0;left:50%;height:18px;border-left:2px solid #91b49a}
 .family-unit>.children>.family-unit>.couple{padding-top:18px}
 .family-unit>.children>.family-unit>.couple:after{display:none}
+
+.family-unit>.children{border-top:2px solid #91b49a}
+.family-unit>.children:after{display:none}
+.family-unit>.children>.family-unit:before{top:0;height:18px}
