@@ -25,6 +25,19 @@ function answer(q, people) {
     return issues.length ? 'Tìm thấy ' + issues.length + ' điểm cần kiểm tra:\n• ' + [...new Set(issues)].join('\n• ') : 'Đã kiểm tra ' + people.length + ' hồ sơ. Chưa phát hiện lỗi cơ bản về năm sinh, năm mất, tên trùng hoặc liên kết quan hệ.';
   }
   if (/bao nhiêu|tổng số|có mấy người/.test(s)) return 'Gia phả hiện có ' + people.length + ' thành viên chính thức; ' + people.filter(p => p.status !== 'deceased').length + ' người còn sống và ' + people.filter(p => p.status === 'deceased').length + ' người đã mất.';
+  if (/ai (là )?(lớn tuổi nhất|già nhất|cao tuổi nhất)|người (lớn tuổi nhất|già nhất|cao tuổi nhất)|sinh (sớm nhất|đầu tiên)/.test(s) || /ai lớn nhất/.test(s)) {
+    const known = people.map(p => ({p, year: Number(p.birth)})).filter(x => Number.isInteger(x.year) && x.year > 0 && x.year < 3000);
+    if (!known.length) return 'Chưa thể xác định ai lớn tuổi nhất vì gia phả chưa có năm sinh hợp lệ. Đại ca hãy bổ sung năm sinh trong hồ sơ thành viên.';
+    const earliest = Math.min(...known.map(x => x.year));
+    const oldest = known.filter(x => x.year === earliest).map(x => x.p);
+    return 'Theo năm sinh đã nhập, người lớn tuổi nhất là: ' + names(oldest) + '. Năm sinh: ' + earliest + '. Tôi chỉ kết luận theo dữ liệu hiện có; nếu còn người chưa ghi năm sinh thì kết quả có thể chưa đầy đủ.';
+  }
+  if (/ai (nhỏ tuổi nhất|trẻ nhất)|người (nhỏ tuổi nhất|trẻ nhất)|sinh muộn nhất/.test(s)) {
+    const known = people.map(p => ({p, year: Number(p.birth)})).filter(x => Number.isInteger(x.year) && x.year > 0 && x.year < 3000);
+    if (!known.length) return 'Chưa thể xác định người nhỏ tuổi nhất vì chưa có năm sinh hợp lệ.';
+    const latest = Math.max(...known.map(x => x.year));
+    return 'Theo năm sinh đã nhập, người nhỏ tuổi nhất là: ' + names(known.filter(x => x.year === latest).map(x => x.p)) + '. Năm sinh: ' + latest + '.';
+  }
   if (/ai chưa có cha mẹ|thiếu cha mẹ/.test(s)) {
     const a = people.filter(p => !parents(p).length);
     return 'Có ' + a.length + ' hồ sơ chưa khai báo cha/mẹ: ' + names(a) + '\nLưu ý: người ở thế hệ gốc có thể không cần khai báo cha mẹ.';
