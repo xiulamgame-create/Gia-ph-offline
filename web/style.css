@@ -82,3 +82,11 @@ button:disabled{opacity:.6;cursor:wait;transform:none;filter:none}
 
 .text-link{color:#315e46;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .text-link:hover{color:#987844}
+
+.assistant-examples{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.assistant-examples button{font-size:12px;padding:9px 12px}
+.assistant-form{display:grid;gap:10px}
+.assistant-form textarea{width:100%;resize:vertical;border:1px solid #dedfd3;border-radius:12px;padding:13px;background:#fffefa;color:#26382f;font:inherit;line-height:1.55}
+.assistant-form textarea:focus{outline:2px solid #77987b55;border-color:#77987b}
+.assistant-form button{justify-self:start}
+.assistant-answer{white-space:pre-wrap;line-height:1.7;background:#f4f5ec;border:1px solid #e1e5d8;border-radius:13px;padding:15px;margin-top:14px;color:#2d4938;font-size:14px;min-height:65px}
