@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, FAMILY_NAME, FAMILY_ID } from './config.js';
+import { renderAssistant } from './assistant.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -418,7 +419,7 @@ function renderBackup(host) {
 function show() {
   const pending = proposals.filter(x => x.status === 'pending').length;
   const tabs = [
-    ['tree','Cây gia phả'], ['members','Thành viên'], ['proposals',isOwner() ? 'Duyệt đề xuất' : 'Đề xuất của tôi']
+    ['tree','Cây gia phả'], ['members','Thành viên'], ['assistant','Trợ lý'], ['proposals',isOwner() ? 'Duyệt đề xuất' : 'Đề xuất của tôi']
   ];
   if (isOwner()) tabs.push(['access','Phân quyền'], ['history','Nhật ký'], ['backup','Sao lưu']);
   app.innerHTML = '<div class="shell"><header class="hero"><div class="seal">族</div><div><h1>' + esc(family.family_name || FAMILY_NAME) + '</h1><p>Gia phả riêng tư · Kết nối các thế hệ</p></div><div class="right"><span class="role-chip">' + (isOwner() ? 'Chủ sở hữu' : role === 'viewer' ? 'Chỉ xem' : 'Thành viên') + '</span><button class="secondary" id="logout">Thoát</button></div></header>' +
@@ -432,6 +433,7 @@ function show() {
     if ($('#quick-add')) $('#quick-add').onclick = () => { tab = 'members'; show(); openEditor(null); };
     document.querySelectorAll('[data-person]').forEach(b => b.onclick = () => { const p = people.find(x => x.id === b.dataset.person); if (p) openDetail(p); });
   } else if (tab === 'members') renderMembers(host);
+  else if (tab === 'assistant') renderAssistant(host, people);
   else if (tab === 'proposals') renderProposals(host);
   else if (tab === 'access' && isOwner()) renderAccess(host);
   else if (tab === 'history' && isOwner()) renderHistory(host);
